@@ -93,8 +93,8 @@ function routeToPage(root){
     }
     case 111:{
 	console.log("topology page");
-	let atom = readNode(r_node.right);
-	renderTopologyTemplate(atom);
+	let topology_tmpl_combination = r_node;
+	renderTopologyTemplate(topology_tmpl_combination);
 	break
     }
     default: {
@@ -114,13 +114,16 @@ function routeToPage(root){
      let clone = tpl.content.cloneNode(true);
      const h2 = clone.querySelector('[data-role="h2-topology-name"]');
      const h3 = clone.querySelector('[data-role="h3-topology-id"]');
-     h2.textContent = "Topology Name: const test"
-     h3.textContent = "Topology Id: const 1"
+     const right_atom = readNode(atom.right);
+     const topologyName = readString(right_atom.payload);
+     const topologyId = atom.right;
+     console.log(topologyName);
+     h2.textContent = "Topology Name: " + topologyName;
+     h3.textContent = "Topology Id: " + topologyId;
      const btn1 = clone.querySelector('[data-role="btn-1-main-topology"]');
      btn1.addEventListener('click', ()=> {
 	 wasm.change_root_page(-1);
 	 let apr = wasm.get_active_page_root();
-	 console.log(`now active page is ${apr}`);
 	 routeToPage(apr);
      });
 
