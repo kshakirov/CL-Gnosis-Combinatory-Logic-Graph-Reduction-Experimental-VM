@@ -64,11 +64,11 @@ tape is zzc zzz
 ## Documentation
 
 - [Project Wiki](https://github.com/kshakirov/CL-Gnosis-Combinatory-Logic-Graph-Reduction-Experimental-VM/wiki)
-- [Architecture](context/wiki/Architecture.md)
-- [Memory Contract](context/wiki/Memory-Contract.md)
-- [UI Workflow](context/wiki/UI-Workflow.md)
-- [Combinatory Model](context/wiki/Combinatory-Model.md)
-- [Markov Assembly](context/wiki/Markov-Assembly.md)
-- [Engineering Decisions](context/wiki/Engineering-Decisions.md)
+- [Architecture](https://github.com/kshakirov/CL-Gnosis-Combinatory-Logic-Graph-Reduction-Experimental-VM/wiki/Architecture)
+- [Memory Contract](https://github.com/kshakirov/CL-Gnosis-Combinatory-Logic-Graph-Reduction-Experimental-VM/wiki/Memory-Contract)
+- [UI Workflow](https://github.com/kshakirov/CL-Gnosis-Combinatory-Logic-Graph-Reduction-Experimental-VM/wiki/UI-Workflow)
+- [Combinatory Model](https://github.com/kshakirov/CL-Gnosis-Combinatory-Logic-Graph-Reduction-Experimental-VM/wiki/Combinatory-Model)
+- [Markov Assembly](https://github.com/kshakirov/CL-Gnosis-Combinatory-Logic-Graph-Reduction-Experimental-VM/wiki/Markov-Assembly)
+- [Engineering Decisions](https://github.com/kshakirov/CL-Gnosis-Combinatory-Logic-Graph-Reduction-Experimental-VM/wiki/Engineering-Decisions)
 
 Every documented capability is labeled as **working**, **experimental**, or **planned**.
