@@ -1,7 +1,7 @@
 # 1. Core Computation Model: Combinatory Graph Reduction
 
 ## Status
-Proposed
+Proposed target model — not implemented
 
 ## Context
 Traditional virtual machines (including typical Lisp or Scheme implementations) rely on von Neumann architecture paradigms: linear byte-code arrays, explicit hardware registers, and a sequential execution stack. 
@@ -9,11 +9,11 @@ Traditional virtual machines (including typical Lisp or Scheme implementations) 
 However, standard formalisms based on bound variables and explicit syntax trees suffer from complex substitution overhead (the variable capture problem), making dynamic logic tracking and mathematical formalization heavy and error-prone. We need a fundamental computation model that unifies code and data into a single, fluid spatial geometry while eliminating naming contexts entirely.
 
 ## Decision
-We will reject linear instruction-based byte-code and stack-based recursion. Instead, the core execution engine of `CL-Gnosis` will be built as a **Pure Combinatory Graph Reduction Machine** based on Haskell Curry’s combinatory logic ($S, K, I$ basis).
+The research target is a **Combinatory Graph Reduction Machine** based on Haskell Curry’s combinatory logic. This ADR describes a target model, not the current runtime. The implemented code currently materializes APP nodes and uses application graphs as experimental state; it does not reduce an $S,K,I$ graph.
 
-1. **Homogeneous Memory Structure**: Every node in the VM's heap will be represented as an immutable Atom (a primitive combinator) or a mutable Application Node `@(left, right)`.
-2. **Variable Elimination**: The compiler will perform meta-abstraction to erase all variable names before execution. 
-3. **Execution as Topology**: Computation will progress not by executing instructions, but by topologically rearranging (reducing) the connections within the application graph until a stable normal form is achieved.
+1. **Homogeneous Memory Structure**: Candidate runtime nodes are atoms and application nodes `@(left, right)`.
+2. **Variable Elimination**: A future compiler may perform meta-abstraction before execution.
+3. **Execution as Topology**: A future reducer is expected to rewrite connections in the application graph until a selected normal form is reached.
 
 ## Consequences
 * **Positive**: 
