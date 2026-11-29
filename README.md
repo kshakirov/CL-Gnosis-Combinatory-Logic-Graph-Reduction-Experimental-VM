@@ -1,48 +1,74 @@
-# CL-Gnosis: Combinatory Logic, Graph Reduction & Experimental VM
+# CL-Gnosis
 
-> "Traditional architectures will be built without us. We are stepping into the unknown."
+CL-Gnosis is a research repository for machine representations of combinatory logic, application graphs, and rewriting systems.
 
-`CL-Gnosis` is an experimental project aimed at constructing a pure Combinatory Logic (CL) graph-reduction virtual machine from first principles. Developed on top of Chez Scheme, this VM strips away the von Neumann baggage (registers, linear memory, stack-based return-addresses) to expose the raw, spatial geometry of computation.
+The repository currently has two active directions:
 
----
+1. **Gnosis Arena/Wasm/UI** — graph-shaped state in C/Wasm projected directly into the browser DOM without a Virtual DOM.
+2. **Markov Assembly** — a positional Markov normal algorithm experiment on x86-64 with SIMD pattern matching.
 
-## 🌌 The Architectural Manifesto
+A separate native experiment materializes a minimal `APP(left, right)` node through a C and x86-64 assembly boundary.
 
-### 1. The Illusion of Numbers (Symbolic Epiphany)
-Numbers do not exist in the universe of pure logic. They are an illusion born of structure. In `CL-Gnosis`, there are no hardware `int32` or bit-masks at the object level. Arithmetic is a dance of pure symbols—Church numerals encoded as structural embeddings of combinators. Factorial is not calculated through ALU multiplication; it is a topological graph that collapses and unravels until it hits a stable normal form.
+## Current status
 
-### 2. Micro-Logic vs. The Scholastic Standard
-Standard predicate logic (with its bound variables and monolithic quantifiers) is a hollow, non-executable syntax. Curry-Church combinatory logic blows this standard apart by offering an *Operational Monism*. Everything in this universe is an Object (`obs`) or a function. Quantifiers (like Curry's $\Pi$ or $\Xi$) and logical connectives are simply higher-order functions that operate on other functions. Syntax, execution, and proof are fused into a single crystal.
+| Subsystem | Status | Verified behavior |
+|---|---|---|
+| `apps/storm-admin/` | Working experiment | Wasm arena, object pool, active-root navigation, HTML template switching, selected topology data |
+| `src/experiments/dom-bindings/` | Isolated working experiment | `nodeId → DOM` bindings, dirty-node list, targeted DOM patching |
+| `src/experiments/markov-gcc-asm/` | Working experiment | Position-priority rule search, SIMD matching, equal-length replacement, rule restart after a match |
+| `src/main.c`, `src/asm/app.S` | Minimal working experiment | Materialization of one `APP` node in an arena |
+| Combinatory graph reducer | Planned | `S/K/I` reduction, compiler, and runtime are not implemented yet |
 
-### 3. Defeating Gödel via Open Closures
-Gödel’s Incompleteness Theorem proved that no closed formal system can fully define itself without collapsing into contradictions. In programming, a closure "thinks" it is self-contained, but its true nature is bound to the outer environment—a meta-level it cannot control from within. `CL-Gnosis` embraces this by operating as an open, dynamic graph where context is just another continuation passed along the chain.
+`bin/cl-gnosis` is a historical Scheme stub. It prints a simulated pipeline and is not a working reducer.
 
----
+## Quick start
 
-## 🛠️ The Core Engine Design (The Math)
+### Storm Admin
 
-The bottom level of the `CL-Gnosis` VM is not a sequence of linear byte-code instructions (`MOV`, `JMP`, `ADD`). It is a binary application graph where every node is either an Atom (a pure combinator like $S, K, I$) or an application node `@(left, right)`.
+Requires Clang with the `wasm32` target, Node.js, and Python 3.
 
-Computation is driven by a single rule: **Graph Reduction**. 
+```sh
+cd apps/storm-admin
+make check
+make serve
+```
 
-### The Pointer-Reversal Spine Crawl
-To find the next active combinator (redex), the engine descends the left branches of the application graph (`left -> left -> left`). To achieve this without relying on a von Neumann stack, the VM architecture is designed to support the **Pointer Reversal (Inversion) Algorithm**:
-1. As the processor descends, it temporarily inverts the pointers behind it, weaving a thread back to the root.
-2. It tracks the argument count at the meta-level.
-3. Upon hitting a combinator with enough arguments (e.g., 3 for $S$), the memory molecule undergoes a topological rearrangement.
-4. The engine traces its way back up using the reversed pointers, restoring memory geometry on the fly.
+Open `http://localhost:8000`.
 
----
+### Native APP experiment
 
-## 🚀 Getting Started
+```sh
+cd src
+make
+./experiment
+```
 
-The prototype is currently being implemented using **Chez Scheme**, leveraging its powerhouse macro system and first-class continuations (`call/cc`).
+### Markov Assembly
 
-### Repository Structure (Coming Soon)
-* `/src` — The graph reduction engine, parser, and Curry abstraction compiler.
-* `/docs` — Deep theoretical write-ups and the project's LaTeX documentation.
+Requires x86-64 Linux and GCC/GAS.
 
----
+```sh
+cd src/experiments/markov-gcc-asm
+make
+./markov
+```
 
-*A collaborative intellectual journey into the sub-logic of computation.*
+Current reference output:
 
+```text
+tape before is abc xyz
+counter is 7
+tape is zzc zzz
+```
+
+## Documentation
+
+- [Project Wiki](https://github.com/kshakirov/CL-Gnosis-Combinatory-Logic-Graph-Reduction-Experimental-VM/wiki)
+- [Architecture](https://github.com/kshakirov/CL-Gnosis-Combinatory-Logic-Graph-Reduction-Experimental-VM/wiki/Architecture)
+- [Memory Contract](https://github.com/kshakirov/CL-Gnosis-Combinatory-Logic-Graph-Reduction-Experimental-VM/wiki/Memory-Contract)
+- [UI Workflow](https://github.com/kshakirov/CL-Gnosis-Combinatory-Logic-Graph-Reduction-Experimental-VM/wiki/UI-Workflow)
+- [Combinatory Model](https://github.com/kshakirov/CL-Gnosis-Combinatory-Logic-Graph-Reduction-Experimental-VM/wiki/Combinatory-Model)
+- [Markov Assembly](https://github.com/kshakirov/CL-Gnosis-Combinatory-Logic-Graph-Reduction-Experimental-VM/wiki/Markov-Assembly)
+- [Engineering Decisions](https://github.com/kshakirov/CL-Gnosis-Combinatory-Logic-Graph-Reduction-Experimental-VM/wiki/Engineering-Decisions)
+
+Every documented capability is labeled as **working**, **experimental**, or **planned**.
