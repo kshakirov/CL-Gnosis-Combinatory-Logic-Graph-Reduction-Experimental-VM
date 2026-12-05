@@ -1,3 +1,4 @@
+import {navigate, routeCurrentUrl} from "./router.js"
 const NODE_SIZE = 16;
 const TAG_OFFSET = 0;
 const PAYLOAD_OFFSET = 12;
@@ -29,16 +30,8 @@ async function run() {
     //console.log(page_root);
     objectPoolBase = wasm.get_object_pool_ptr();
     dirtyNodesBase = wasm.get_dirty_nodes_ptr();
-    //console.log(arenaBase);
-    //const atoms = createTopologiesList(0,3)
-    //console.log(atoms);
-    //renderTemplate(atoms);
     routeToPage(page_root);
-    //bindNodes(root);
 
-    // for (const nodeId of nodeToDomMap.keys()) {
-    //     renderNode(nodeId);
-    // }
 }
 function createTopologiesList(start, end){
     let atoms = [];
