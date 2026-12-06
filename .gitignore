@@ -1,0 +1,17 @@
+node_modules/
+
+*.o
+*.wasm
+
+/markov/markov.s
+/src/experiment
+/src/ls
+
+gnosis/storm-admin/arena.wasm
+markov/etude1
+markov/etude2
+research/native-app/experiment
+
+*~
+\#*\#
+.\#*

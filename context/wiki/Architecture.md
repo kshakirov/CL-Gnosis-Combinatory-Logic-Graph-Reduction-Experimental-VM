@@ -50,7 +50,7 @@ dirty atom changed  → patch bound DOM element
 
 **Статус: минимальный работающий эксперимент.**
 
-`src/main.c` создаёт арену из 16-байтовых узлов. `src/asm/app.S` записывает tag, left index и right index нового APP-узла. Эксперимент подтверждает машинную границу C/assembly, но не выполняет редукцию.
+`research/native-app/main.c` создаёт арену из 16-байтовых узлов. `research/native-app/app.S` записывает tag, left index и right index нового APP-узла. Эксперимент подтверждает машинную границу C/assembly, но не выполняет редукцию.
 
 ## Markov Assembly
 

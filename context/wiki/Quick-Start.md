@@ -7,7 +7,7 @@
 Требуются Clang с target `wasm32`, Node.js и Python 3.
 
 ```sh
-cd apps/storm-admin
+cd gnosis/storm-admin
 make check
 make serve
 ```
@@ -21,7 +21,7 @@ make serve
 **Статус: минимальный работающий эксперимент.**
 
 ```sh
-cd src
+cd research/native-app
 make
 ./experiment
 ```
@@ -35,9 +35,9 @@ make
 Требуются x86-64 Linux и GCC/GAS.
 
 ```sh
-cd src/experiments/markov-gcc-asm
+cd markov
 make
-./markov
+./etude1
 ```
 
 Ожидаемый результат:
@@ -51,7 +51,7 @@ tape is zzc zzz
 ## Dirty DOM experiment
 
 ```sh
-cd src/experiments/dom-bindings
+cd research/dom-bindings
 make check
 make serve
 ```

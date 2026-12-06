@@ -29,7 +29,7 @@ click topology link
 
 ## Локальное обновление
 
-**Работает в `src/experiments/dom-bindings`; ещё не завершено в Storm Admin.**
+**Работает в `research/dom-bindings`; ещё не завершено в Storm Admin.**
 
 ```text
 DOM event

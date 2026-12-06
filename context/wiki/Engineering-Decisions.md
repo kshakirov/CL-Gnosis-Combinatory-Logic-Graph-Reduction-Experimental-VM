@@ -36,7 +36,7 @@ Storm Admin, native APP, dirty DOM и Markov используют разные �
 
 ## Исторические элементы
 
-`bin/cl-gnosis` — Scheme walking skeleton со статическими заглушками. Он не считается рабочей VM и не определяет актуальную архитектуру.
+`research/historical/cl-gnosis` — Scheme walking skeleton со статическими заглушками. Он не считается рабочей VM и не определяет актуальную архитектуру.
 
 `context/issues/` — локальное зеркало истории GitHub Issues, а не документация устройства системы.
 

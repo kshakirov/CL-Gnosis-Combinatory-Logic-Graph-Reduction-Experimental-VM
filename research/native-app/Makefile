@@ -1,7 +1,7 @@
 CC = gcc
 CFLAGS = -std=c23 -Wall -Wextra -Wpedantic -Werror -O2
 TARGET = experiment
-SOURCES = main.c asm/app.S
+SOURCES = main.c app.S
 
 all:
 	$(CC) $(CFLAGS) $(SOURCES) -o $(TARGET)

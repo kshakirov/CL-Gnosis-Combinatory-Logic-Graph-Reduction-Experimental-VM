@@ -13,13 +13,13 @@ A separate native experiment materializes a minimal `APP(left, right)` node thro
 
 | Subsystem | Status | Verified behavior |
 |---|---|---|
-| `apps/storm-admin/` | Working experiment | Wasm arena, object pool, active-root navigation, HTML template switching, selected topology data |
-| `src/experiments/dom-bindings/` | Isolated working experiment | `nodeId → DOM` bindings, dirty-node list, targeted DOM patching |
-| `src/experiments/markov-gcc-asm/` | Working experiment | Position-priority rule search, SIMD matching, equal-length replacement, rule restart after a match |
-| `src/main.c`, `src/asm/app.S` | Minimal working experiment | Materialization of one `APP` node in an arena |
+| `gnosis/storm-admin/` | Working experiment | Wasm arena, object pool, active-root navigation, HTML template switching, selected topology data |
+| `markov/` | Active assembly project | Etude 1 proves positional SIMD rewriting; Etude 2 starts a variable-length rule descriptor controlled directly through the C/assembly ABI |
+| `research/dom-bindings/` | Isolated working experiment | `nodeId → DOM` bindings, dirty-node list, targeted DOM patching |
+| `research/native-app/` | Minimal working experiment | Materialization of one `APP` node in an arena |
 | Combinatory graph reducer | Planned | `S/K/I` reduction, compiler, and runtime are not implemented yet |
 
-`bin/cl-gnosis` is a historical Scheme stub. It prints a simulated pipeline and is not a working reducer.
+`research/historical/cl-gnosis` is a historical Scheme stub. It prints a simulated pipeline and is not a working reducer.
 
 ## Quick start
 
@@ -28,7 +28,7 @@ A separate native experiment materializes a minimal `APP(left, right)` node thro
 Requires Clang with the `wasm32` target, Node.js, and Python 3.
 
 ```sh
-cd apps/storm-admin
+cd gnosis/storm-admin
 make check
 make serve
 ```
@@ -38,7 +38,7 @@ Open `http://localhost:8000`.
 ### Native APP experiment
 
 ```sh
-cd src
+cd research/native-app
 make
 ./experiment
 ```
@@ -48,9 +48,9 @@ make
 Requires x86-64 Linux and GCC/GAS.
 
 ```sh
-cd src/experiments/markov-gcc-asm
+cd markov
 make
-./markov
+./etude1
 ```
 
 Current reference output:

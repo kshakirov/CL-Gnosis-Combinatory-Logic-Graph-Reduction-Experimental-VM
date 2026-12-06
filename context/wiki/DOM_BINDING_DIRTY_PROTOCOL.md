@@ -182,7 +182,7 @@ DOM event
 
 ## Подтверждённый минимальный пример
 
-В эксперименте `src/experiments/dom-bindings`:
+В эксперименте `research/dom-bindings`:
 
 - `arena[1]` — строковый атом со значением `hi` в `object_pool`;
 - `arena[2]` — числовой атом со стартовым значением `33`;
