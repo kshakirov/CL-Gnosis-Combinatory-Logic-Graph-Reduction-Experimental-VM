@@ -1,4 +1,25 @@
 .section .text
+.global NAM_unleashed
+.type NAM_unleashed, @function
+
+# int num_unleashed(rule_tape, content)
+# %rdi = rule tape start
+# %rsi = content start
+
+NAM_unleashed:
+	movq  8(%rdi), %rax
+	add   24(%rdi),%rax
+    ret
+
+.size NAM_unleashed, .-NAM_unleashed
+
+.section .note.GNU-stack,"",@progbits
+
+
+
+
+
+.section .text
 .global simd_match16
 .type simd_match16, @function
 
@@ -21,6 +42,7 @@ simd_match16:
 .size simd_match16, .-simd_match16
 
 .section .note.GNU-stack,"",@progbits
+
 
 
 # %r9 содержит адрес начала текущего правила. Значит:
