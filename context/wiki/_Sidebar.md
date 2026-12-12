@@ -1,14 +1,27 @@
-## CL-Gnosis Wiki
+[[Home]]
 
-- [[Главная|Home]]
-- [[Quick Start|Quick-Start]]
+**English — [[Contents|Home-EN]]**
+
 - [[Architecture]]
-- [[Memory Contract|Memory-Contract]]
-- [[UI Workflow|UI-Workflow]]
-- [[Storm Admin: URL-роутер|STORM_ADMIN_URL_ROUTER_DECISION_AND_TICKET]]
-- [[Combinatory Model|Combinatory-Model]]
-- [[Markov Assembly|Markov-Assembly]]
+- [[Quick Start|Quick-Start]] (RU)
+- [[Memory Contract|Memory-Contract]] (RU)
+- [[UI Workflow|UI-Workflow]] (RU)
+- [[URL Routing|Routing]]
+- [[Markov Assembly|Markov-Assembly]] (RU)
 - [[Engineering Decisions|Engineering-Decisions]]
-- [[UI framework: первый подход|UI_FRAMEWORK_WORKFLOW_FIRST_APPROACH]]
-- [[DOM binding и dirty protocol|DOM_BINDING_DIRTY_PROTOCOL]]
-- [[Первое приближение|first approximation]]
+- [[ADR-0006|ADR-0006-URL-Routing]]
+- [[Documentation Policy|Documentation-Policy]]
+- [[Research]]
+
+**Русский — [[Оглавление|Home-RU]]**
+
+- [[Архитектура|Architecture-RU]]
+- [[Запуск|Quick-Start]]
+- [[Память|Memory-Contract]]
+- [[UI Workflow|UI-Workflow]]
+- [[URL-роутер|Routing-RU]]
+- [[Markov Assembly|Markov-Assembly]]
+- [[Инженерные решения|Engineering-Decisions-RU]]
+- [[ADR-0006|ADR-0006-URL-Routing-RU]]
+- [[Правила документации|Documentation-Policy-RU]]
+- [[Исследования|Research-RU]]

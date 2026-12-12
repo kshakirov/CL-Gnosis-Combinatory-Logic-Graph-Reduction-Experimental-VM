@@ -1,45 +1,34 @@
+[[English|Engineering-Decisions]] | [[Русский|Engineering-Decisions-RU]]
+
 # Engineering Decisions
 
-## Действующие решения
+Accepted decisions, rationale and limitations. Decision status and implementation
+status are separate. Numbering continues from `docs/adr/`; the 0004 gap is retained.
 
-### Индексы вместо машинных указателей
+## Current agreements
 
-Графовые связи в аренах представлены числовыми индексами. В Wasm наружу передаются смещения внутри линейной памяти, а не адреса процесса.
+- Graph links are node indices; Wasm memory bases are exported separately.
+- C/Wasm owns application state; JS projects it into the DOM.
+- Page switching and dirty patching are separate; the latter is demonstrated separately.
+- Markov, native APP and browser experiments remain independent.
+- Native payloads are allowed; Church numerals are not mandatory for UI experiments.
 
-### Arena является автором состояния UI
+## ADR index
 
-JavaScript вызывает команды Wasm и проецирует полученное состояние в DOM. Прямая запись JS в payload не является штатным путём мутации.
+| ADR | Subject | Status |
+|---|---|---|
+| 0001 | Combinatory graph model | Proposed; reducer not implemented |
+| 0002 | Structural numbers | Research proposal |
+| 0003 | Pointer reversal / spine crawl | Research proposal |
+| 0005 | Scheme walking skeleton | Superseded; historical stub retained |
+| [[0006|ADR-0006-URL-Routing]] | URL routing and application handlers | Accepted; partially implemented |
 
-### Два режима UI-синхронизации
+Original ADRs 0001–0005:
+[docs/adr](https://github.com/kshakirov/CL-Gnosis-Combinatory-Logic-Graph-Reduction-Experimental-VM/tree/dev/docs/adr).
+Expected benefits in proposals are not verified properties of the implementation.
 
-```text
-смена active root → замена шаблона
-dirty node         → точечный DOM patch
-```
+## Maintenance
 
-### Эксперименты сохраняют независимость
-
-Storm Admin, native APP, dirty DOM и Markov используют разные контракты. Их не объединяем до появления доказанной общей границы.
-
-### Native payload разрешены
-
-Работающие эксперименты используют `uint32_t` для тегов, индексов и payload. Чисто структурные числа исследуются отдельно.
-
-## Исследовательские предложения
-
-- чистая комбинаторная графовая редукция;
-- pointer reversal для spine crawl;
-- числа Черча как объектное представление;
-- события как термы комбинаторного универсума.
-
-Эти предложения не являются гарантиями текущей реализации.
-
-## Исторические элементы
-
-`research/historical/cl-gnosis` — Scheme walking skeleton со статическими заглушками. Он не считается рабочей VM и не определяет актуальную архитектуру.
-
-`context/issues/` — локальное зеркало истории GitHub Issues, а не документация устройства системы.
-
-## Правило документации
-
-Каждое утверждение о возможности должно иметь один из статусов: **работает**, **эксперимент** или **план**.
+Record context, decision, boundaries, implementation status and verification.
+A replacement decision receives a new ADR referencing the previous one.
+See [[Documentation Policy|Documentation-Policy]].

@@ -1,53 +1,43 @@
 # UI Workflow
 
-## Общий протокол
+Состояние: `dev:d7a280c`. [[Architecture|Architecture-RU]] · [[URL-роутер|Routing-RU]]
 
-**Статус: частично реализован в Storm Admin, dirty-ветка подтверждена отдельным экспериментом.**
+## Начальная загрузка
 
-```text
-DOM event
-→ JS invokes a Wasm command
-→ Arena changes state
-→ JS synchronizes the view
-```
+`app.js` ожидает `initWasm()`, затем вызывает `routeCurrentUrl()`.
+Тот читает URL, находит точную запись таблицы и вызывает обработчик страницы.
+Обработчик клонирует шаблон и заменяет `#workspace`.
 
-## Навигация
+## Текущий переход из списка
 
-**Работает в Storm Admin.**
+Клик читает topology ID 0–2 → вызывает `change_root_page(id)` → получает
+root 10–12 → вызывает `navigate("/topologies/" + root)`.
+Диспетчер передаёт root обработчику `showTopology`, который читает узел и рендерит.
 
-```text
-click topology link
-→ read data-topology-id
-→ change_root_page(topologyId)
-→ get_active_page_root()
-→ routeToPage(root)
-→ choose renderer
-→ replace #workspace contents
-```
-
-Начальная загрузка, переход к topology page и возврат к списку используют один активный root. Выбор main page через `default` пока является временным решением.
+Это частичная реализация. Выбор корня ещё не перенесён в обработчик маршрута,
+поэтому прямая загрузка URL не синхронизирует активный корень.
+Back/Forward пока не подключены. Целевой контракт — [[ADR-0006|ADR-0006-URL-Routing-RU]].
 
 ## Локальное обновление
 
-**Работает в `research/dom-bindings`; ещё не завершено в Storm Admin.**
+Подтверждено в `research/dom-bindings/`, не интегрировано в Storm Admin:
 
-```text
-DOM event
-→ Wasm mutation
-→ mark_dirty(nodeId)
-→ JS reads dirty IDs
-→ nodeToDomMap.get(nodeId)
-→ patch concrete DOM element
-→ clear dirty list
-```
+событие → мутация Wasm → dirty-ID → JS читает список → находит DOM-привязку →
+меняет текст → очищает dirty-список.
 
-## Границы ответственности
+Смена страницы заменяет шаблон; dirty-патчинг меняет существующие привязанные узлы.
+Это два разных механизма, не два роутера.
 
-- Arena хранит состояние, граф, active root и dirty IDs.
-- Controller переводит DOM-событие в команду Wasm.
-- Router интерпретирует страницу по активному корню.
-- Renderer клонирует шаблон и материализует данные.
-- Bindings связывает `nodeId` с DOM-элементом.
-- Dirty Patcher обновляет связанные элементы.
+## Границы
 
-Подробности первого архитектурного подхода: [[UI framework: первый подход|UI_FRAMEWORK_WORKFLOW_FIRST_APPROACH]]. Точный dirty-контракт: [[DOM binding и dirty protocol|DOM_BINDING_DIRTY_PROTOCOL]].
+| Компонент | Ответственность |
+|---|---|
+| Router | URL, таблица, параметры, вызов обработчика |
+| Page handler | Команда Wasm и отображение её результата |
+| Arena | Состояние, связи и активный корень |
+| Renderer | HTML-шаблон и его данные |
+| Bindings / dirty patcher | Связь nodeId с DOM и локальные обновления |
+
+В текущем коде handler и renderer ещё не выделены в самостоятельные слои.
+Старое описание выбора рендера непосредственно по active root сохранено в
+[[первом подходе|UI_FRAMEWORK_WORKFLOW_FIRST_APPROACH]], но не описывает новый router.js.
