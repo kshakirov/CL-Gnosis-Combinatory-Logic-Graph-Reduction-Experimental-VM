@@ -20,7 +20,6 @@ function renderTopologyTemplate(atom){
 	 wasm.change_root_page(-1);
 	 let apr = wasm.get_active_page_root();
 	 navigate("/");
-	 routeCurrentUrl();
      });
 
      const parent = document.getElementById("workspace");
@@ -29,5 +28,6 @@ function renderTopologyTemplate(atom){
  }
 
 export function showTopology(id){
-    renderTopologyTemplate(id);
+    let atom = readNode(id);
+    renderTopologyTemplate(atom);
 }

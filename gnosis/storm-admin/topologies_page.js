@@ -31,8 +31,6 @@ function createTopologiesList(start, end){
 	     console.log(apr);
 	     console.log(readNode(apr));
 	     navigate("/topologies/" + apr);
-	     routeCurrentUrl();
-	     
 	 })
 	 li.append(a);
 	 ul.append(li);
