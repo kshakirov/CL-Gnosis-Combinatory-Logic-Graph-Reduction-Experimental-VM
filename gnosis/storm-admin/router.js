@@ -16,8 +16,8 @@ export function routeCurrentUrl(){
     for (let route of routesTable){
 	console.log(route);
 	if(route.path === currentRoute){
-	    console.log("Found Route");
-	    route.handler();
+	    console.log("Found Route param is " + route.params);
+	    route.handler(route.params);
 	    break;
 	}
     }

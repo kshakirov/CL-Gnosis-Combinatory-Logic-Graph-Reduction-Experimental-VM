@@ -1,4 +1,9 @@
- function renderTopologyTemplate(atom){
+import { navigate, routeCurrentUrl } from "./router.js";
+import { readNode,readString,wasm } from "./wasm_lib.js";
+
+
+
+function renderTopologyTemplate(atom){
 
      const tpl = document.getElementById("topology-page");
      let clone = tpl.content.cloneNode(true);
@@ -14,7 +19,8 @@
      btn1.addEventListener('click', ()=> {
 	 wasm.change_root_page(-1);
 	 let apr = wasm.get_active_page_root();
-	 routeToPage(apr);
+	 navigate("/");
+	 routeCurrentUrl();
      });
 
      const parent = document.getElementById("workspace");

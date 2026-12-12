@@ -1,4 +1,5 @@
-import { readNode,readString } from "./wasm_lib.js";
+import { navigate, routeCurrentUrl } from "./router.js";
+import { readNode,readString,wasm } from "./wasm_lib.js";
 
 function createTopologiesList(start, end){
     let atoms = [];
@@ -29,7 +30,8 @@ function createTopologiesList(start, end){
 	     let apr = wasm.get_active_page_root();
 	     console.log(apr);
 	     console.log(readNode(apr));
-	     routeToPage(apr);
+	     navigate("/topologies/" + apr);
+	     routeCurrentUrl();
 	     
 	 })
 	 li.append(a);
