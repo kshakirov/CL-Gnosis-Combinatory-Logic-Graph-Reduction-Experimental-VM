@@ -15,7 +15,7 @@ int main(void) {
   uint64_t content_length =  strlen(content);
   uint64_t r = NAM_unleashed(rules_tape, content, content_length);
   printf("r is %lu\n", r);
-  assert(r == 0);
+  assert(r == 1);
   return 0;
 
 

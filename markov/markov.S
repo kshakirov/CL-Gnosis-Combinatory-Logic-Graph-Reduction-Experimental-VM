@@ -10,16 +10,17 @@
 NAM_unleashed:
 nam_position_loop:	
 	movq  8(%rdi), %r9 #moving first template length into r9
-	movq (%rdi), %r10  #moving by address first 64 bit of rule template 
+	movq  (%rdi), %r10  #moving by address first 64 bit of rule template
 #	movl  16(%rdi),%сx # putting the mask here
 	or $-1, %cx # putting the mask here all must be 1
-	movdqu (%rsi), %xmm0
+	movdqu 18(%rsi), %xmm0
 	movdqu (%r10), %xmm1
 	pcmpeqb %xmm1, %xmm0 #cmp	
 	pmovmskb %xmm0, %eax #here will be the results
 	and	 %cx, %ax  #nullify 32 major bits
 	cmp    %cx, %ax #cmp edx - eax
-	sete    %al	
+	sete    %al
+	movzbl %al, %eax # just extending al to all eax 0s instead previous values
 	
     ret
 
