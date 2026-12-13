@@ -16,6 +16,7 @@ Research directions and plans, not a list of implemented capabilities.
 - Integrate dirty patching into Storm Admin after routing.
 - Explore combinator-based selection and other operations.
 - [[Markov Assembly|Markov-Assembly]] — Russian; independent etudes, not the Wasm runtime.
+- [[Markov Etude 2|Markov-Etude-2]] — variable-length rule descriptor and C/assembly ABI.
 
 ## Earlier material
 

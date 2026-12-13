@@ -4,6 +4,7 @@
 - [Documentation policy](../context/wiki/Documentation-Policy.md).
 - [Правила документации](../context/wiki/Documentation-Policy-RU.md).
 - [ADR sources](adr/): numbered decisions and research proposals; read their status.
+- [Markov Etude 2](research/markov-etude-2.md) · [Второй этюд Маркова](research/markov-etude-2-ru.md).
 - [Current URL routing](../context/wiki/Routing.md).
 - [Текущая URL-маршрутизация](../context/wiki/Routing-RU.md).
 

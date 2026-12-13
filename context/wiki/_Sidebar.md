@@ -8,6 +8,7 @@
 - [[UI Workflow|UI-Workflow]] (RU)
 - [[URL Routing|Routing]]
 - [[Markov Assembly|Markov-Assembly]] (RU)
+- [[Markov Etude 2|Markov-Etude-2]]
 - [[Engineering Decisions|Engineering-Decisions]]
 - [[ADR-0006|ADR-0006-URL-Routing]]
 - [[Documentation Policy|Documentation-Policy]]
@@ -21,6 +22,7 @@
 - [[UI Workflow|UI-Workflow]]
 - [[URL-роутер|Routing-RU]]
 - [[Markov Assembly|Markov-Assembly]]
+- [[Второй этюд Маркова|Markov-Etude-2-RU]]
 - [[Инженерные решения|Engineering-Decisions-RU]]
 - [[ADR-0006|ADR-0006-URL-Routing-RU]]
 - [[Правила документации|Documentation-Policy-RU]]
