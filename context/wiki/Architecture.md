@@ -34,6 +34,20 @@ Startup is `initWasm() → routeCurrentUrl() → handler → render`.
 Clicks still select the arena root before calling `navigate()`; this is a temporary
 deviation from the agreed contract. See [[Routing]].
 
+### Browser Native First
+
+The browser is treated as a computing platform, not only as a display mechanism.
+
+When the browser provides a suitable native mechanism, Gnosis uses it instead of
+reimplementing the capability or adding another abstraction layer.
+
+Gnosis connects browser-native mechanisms to the application model and Arena without
+duplicating platform functionality. Custom mechanisms are introduced only when browser
+capabilities are insufficient.
+
+`URLPattern` is a possible application of this principle for URL matching; it is not
+currently implemented in Storm Admin.
+
 Dirty patching is demonstrated in a separate experiment, not integrated into Storm Admin.
 Binding helpers in `wasm_lib.js` reference `nodeToDomMap`, which is not in that module's
 scope. Their presence is not evidence of working integration.
