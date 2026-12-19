@@ -12,6 +12,7 @@ status are separate. Numbering continues from `docs/adr/`; the 0004 gap is retai
 - Page switching and dirty patching are separate; the latter is demonstrated separately.
 - Markov, native APP and browser experiments remain independent.
 - Native payloads are allowed; Church numerals are not mandatory for UI experiments.
+- Native browser component composition is being investigated in Storm Admin; the hypothesis is not a universal component contract.
 
 ## ADR index
 
@@ -32,3 +33,6 @@ Expected benefits in proposals are not verified properties of the implementation
 Record context, decision, boundaries, implementation status and verification.
 A replacement decision receives a new ADR referencing the previous one.
 See [[Documentation Policy|Documentation-Policy]].
+
+Research decisions without an accepted system-wide contract belong in Architecture and
+their research task, without an ADR number.

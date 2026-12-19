@@ -13,6 +13,7 @@
 
 ## UI и переписывание
 
+- [[Native Component Composition|Native-Component-Composition-RU]] — исследование нативной композиции; текущее задание — App Shell.
 - Интеграция dirty-патчинга в Storm Admin после завершения маршрутизации.
 - Дальнейшее выражение выбора и других операций комбинаторами.
 - [[Markov Assembly|Markov-Assembly]] — отдельные этюды, не часть Wasm runtime.

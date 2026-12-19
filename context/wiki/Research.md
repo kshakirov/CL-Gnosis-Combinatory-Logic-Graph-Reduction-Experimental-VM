@@ -13,6 +13,7 @@ Research directions and plans, not a list of implemented capabilities.
 
 ## UI and rewriting
 
+- [[Native Component Composition|Native-Component-Composition]] — browser-native composition hypothesis; current task: App Shell.
 - Integrate dirty patching into Storm Admin after routing.
 - Explore combinator-based selection and other operations.
 - [[Markov Assembly|Markov-Assembly]] — Russian; independent etudes, not the Wasm runtime.

@@ -48,6 +48,20 @@ capabilities are insufficient.
 `URLPattern` is a possible application of this principle for URL matching; it is not
 currently implemented in Storm Admin.
 
+### Native Component Composition
+
+Research hypothesis: component semantics and page-building workflow can be derived by
+composing native HTML Template, Shadow DOM, named slots, DOM API and Event API. DOM is
+the composition space for components; Arena is the application-state space. A component
+combines an HTML template and its logic. No Virtual DOM, separate component tree or
+reconciliation mechanism is introduced.
+
+The first experiment is an App Shell with persistent Header and Footer and a replaceable
+Page Slot. Shadow DOM and `slot` remain hypotheses to test, not mandatory mechanisms.
+The proposed second experiment is a nested Go Storm topology page with Components and
+Runtime tabs; it is outside the current App Shell task.
+Task and findings: [[Native Component Composition|Native-Component-Composition]].
+
 Dirty patching is demonstrated in a separate experiment, not integrated into Storm Admin.
 Binding helpers in `wasm_lib.js` reference `nodeToDomMap`, which is not in that module's
 scope. Their presence is not evidence of working integration.

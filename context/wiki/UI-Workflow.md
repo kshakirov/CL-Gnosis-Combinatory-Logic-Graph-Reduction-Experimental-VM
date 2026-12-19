@@ -1,6 +1,33 @@
 # UI Workflow
 
-Состояние: `dev:d7a280c`. [[Architecture|Architecture-RU]] · [[URL-роутер|Routing-RU]]
+Состояние: исследовательское задание App Shell. [[Architecture|Architecture-RU]] · [[URL-роутер|Routing-RU]] · [[Native Component Composition|Native-Component-Composition-RU]]
+
+## Нативная композиция компонентов: App Shell
+
+Это предстоящий эксперимент Storm Admin, не реализованная возможность.
+
+```text
+App Shell
+ ├── Header
+ │    └── Navigation Menu
+ ├── Page Slot
+ │    └── Current Page
+ └── Footer
+```
+
+Проверяем, достаточно ли HTML Template, Shadow DOM, named slots, DOM API и Event API
+для композиции. Header и Footer должны создаваться один раз за жизнь приложения;
+навигация меняет только содержимое Page Slot. Существующие маршруты и Arena contract
+сохраняются.
+
+После эксперимента документируем наблюдавшийся workflow: определение шаблона,
+создание экземпляра, размещение, связывание событий и замена содержимого слота.
+Ограничения Shadow DOM и slot фиксируем по фактическому поведению браузера.
+Детали задачи — [[Native Component Composition|Native-Component-Composition-RU]].
+
+Следующая страница Go Storm с Header и Tabs (Components/Runtime) — отдельный будущий
+эксперимент; табы, новые серверные операции, реактивность и общий механизм перерисовки
+не входят в App Shell.
 
 ## Начальная загрузка
 

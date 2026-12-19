@@ -13,6 +13,7 @@
 - [[ADR-0006|ADR-0006-URL-Routing]]
 - [[Documentation Policy|Documentation-Policy]]
 - [[Research]]
+- [[Native Component Composition|Native-Component-Composition]]
 
 **Русский — [[Оглавление|Home-RU]]**
 
@@ -27,3 +28,4 @@
 - [[ADR-0006|ADR-0006-URL-Routing-RU]]
 - [[Правила документации|Documentation-Policy-RU]]
 - [[Исследования|Research-RU]]
+- [[Нативная композиция компонентов|Native-Component-Composition-RU]]
