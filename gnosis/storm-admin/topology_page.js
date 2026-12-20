@@ -4,7 +4,6 @@ import { readNode,readString,wasm } from "./wasm_lib.js";
 
 
 function renderTopologyTemplate(atom){
-
      const tpl = document.getElementById("topology-page");
      let clone = tpl.content.cloneNode(true);
      const h2 = clone.querySelector('[data-role="h2-topology-name"]');
@@ -27,7 +26,7 @@ function renderTopologyTemplate(atom){
 
  }
 
-export function showTopology(id){
-    let atom = readNode(id);
+export function showTopology({id: pid}){
+    let atom = readNode(pid);
     renderTopologyTemplate(atom);
 }
