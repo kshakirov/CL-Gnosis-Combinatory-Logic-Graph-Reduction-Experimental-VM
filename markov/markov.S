@@ -8,17 +8,31 @@
 # %rdx = content length
 
 NAM_unleashed:
-nam_position_loop:	
-	movq  8(%rdi), %r9 #moving first template length into r9
-	movq  (%rdi), %r10  #moving by address first 64 bit of rule template
-#	movl  16(%rdi),%сx # putting the mask here
-	or $-1, %cx # putting the mask here all must be 1
-	movdqu 18(%rsi), %xmm0
-	movdqu (%r10), %xmm1
+	movq $0,%r11
+nam_position_loop:
+	cmp 40(%rdi),%r11 // here I try to put количество симд блоков
+	jz nam_quit
+	movq %r11, %r8
+	shl $4, %r8
+	add (%rdi), %r8
+	movq %r11, %r10
+	shl $3, %r10
+	add 16(%rdi), %r10
+	movw  (%r10),%cx # putting the mask here
+	movq %r11, %r9
+	shl $4, %r9
+	add %rsi, %r9
+	add $18, %r9
+	movdqu (%r9), %xmm0
+	movdqu (%r8), %xmm1
 	pcmpeqb %xmm1, %xmm0 #cmp	
 	pmovmskb %xmm0, %eax #here will be the results
 	and	 %cx, %ax  #nullify 32 major bits
 	cmp    %cx, %ax #cmp edx - eax
+	jnz nam_quit
+	add $1, %r11
+	jmp nam_position_loop
+nam_quit:
 	sete    %al
 	movzbl %al, %eax # just extending al to all eax 0s instead previous values
 	

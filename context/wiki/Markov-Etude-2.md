@@ -2,7 +2,7 @@
 
 # Markov Assembly: Etude 2
 
-**Status:** in progress. Descriptor ABI baseline: `dev:c5f1ba5`. The first SIMD block is verified in the current etude after that baseline.
+**Status:** in progress. Descriptor ABI baseline: `dev:c5f1ba5`. The all-block loop is verified in commit `dev:8a059e5`.
 
 ## Purpose
 
@@ -10,19 +10,20 @@ Define a variable-length Markov rule independently of the SIMD execution method.
 
 ## Rule tape
 
-The rule tape is an array of 64-bit cells. The current draft uses five consecutive cells for one rule:
+The rule tape is an array of 64-bit cells. The current draft uses six consecutive cells for one rule:
 
 | C index | Byte offset | Value |
 |---:|---:|---|
 | 0 | 0 | pattern address |
 | 1 | 8 | pattern length in bytes |
-| 2 | 16 | prepared mask for the final SIMD block |
+| 2 | 16 | address of the SIMD mask array |
 | 3 | 24 | replacement address |
 | 4 | 32 | replacement length in bytes |
+| 5 | 40 | number of SIMD blocks |
 
-One draft descriptor occupies 40 bytes. The former odd/even address-length rule no longer applies after adding the mask; consumers use named offsets from this table.
+One draft descriptor occupies 48 bytes. The mask address points to an array of 64-bit masks, one for each 16-byte block.
 
-The pattern and replacement are independent byte arrays. Their lengths do not include the terminating zero byte. A future tape of multiple rules is a sequence of these five-cell descriptors.
+The pattern and replacement are independent byte arrays. Their lengths do not include the terminating zero byte. A future tape of multiple rules is a sequence of these six-cell descriptors.
 
 ## C/assembly boundary
 
@@ -34,14 +35,14 @@ The pattern and replacement are independent byte arrays. Their lengths do not in
 | `rsi` | address of the working content |
 | `rdx` | logical content length |
 
-The ABI baseline confirmed that `NAM_unleashed` can read descriptor fields. The current etude additionally reads the pattern address, compares the first 16 bytes with the content at byte position 18, converts the SIMD comparison to a mask and returns the normalized result `1`.
+The current etude loops over all three SIMD blocks of the 36-byte pattern. At each iteration it loads the corresponding mask and compares the pattern block with content beginning at byte position 18. The function returns normalized result `1`.
 
 ## Preparation decision
 
-Values that depend only on a rule are prepared once in C instead of being recomputed in the assembly loop. The first such field is the mask of the final, possibly partial, 16-byte block. Full blocks use the constant mask `0xFFFF`.
+Values that depend only on a rule are prepared once in C instead of being recomputed in the assembly loop. C builds the mask array: full blocks use `0xFFFF`, and the last block uses the mask for its significant bytes. The block count `ceil(pattern_length / 16)` is also computed in C and stored in the descriptor.
 
-The next candidate is the prepared number of SIMD comparisons required for the pattern: `ceil(pattern_length / 16)`. This field is agreed as the next subject of the etude; it is not present in the descriptor yet.
+This keeps mask selection and block-count calculation out of the assembly loop.
 
 ## Boundary of the result
 
-The etude has not yet implemented the position loop, all-block pattern verification, iteration over multiple rules, replacement, tape resizing or terminal rules. The stored tail mask is not yet consumed by ASM. SIMD processes a pattern in 16-byte chunks; it does not constrain the total pattern length or determine the rule representation.
+The etude verifies all blocks at one fixed content position. Searching across positions, iteration over multiple rules, replacement, tape resizing and terminal rules are not implemented. The content position is currently hard-coded to byte offset 18.
